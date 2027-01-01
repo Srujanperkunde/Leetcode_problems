@@ -7,16 +7,20 @@ public:
         //     mpp[nums[i]]++;
         //     if(mpp[nums[i]]>n/2) return nums[i];
         // }
-        // return -1;
-        int cnt=1,it=nums[0];
-        for(int i=1;i<n;i++){
-            if(it==nums[i]) cnt++;
-            else cnt--;
-            if(cnt==-1){
-                cnt=1;
-                it=nums[i];
-            }
-        }
-        return it;
+        // return -1;    // -----> O(n)
+
+        sort(nums.begin(),nums.end());
+        return nums[n/2]; // --> o(n logn)
+
+        // int cnt=1,it=nums[0];
+        // for(int i=1;i<n;i++){
+        //     if(it==nums[i]) cnt++;
+        //     else cnt--;
+        //     if(cnt==-1){
+        //         cnt=1;
+        //         it=nums[i];
+        //     }
+        // }
+        // return it; //--> O(n)
     }
 };
