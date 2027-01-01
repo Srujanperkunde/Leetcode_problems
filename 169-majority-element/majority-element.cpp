@@ -9,18 +9,18 @@ public:
         // }
         // return -1;    // -----> O(n)
 
-        sort(nums.begin(),nums.end());
-        return nums[n/2]; // --> o(n logn)
+        // sort(nums.begin(),nums.end());
+        // return nums[n/2]; // --> o(n logn)
 
-        // int cnt=1,it=nums[0];
-        // for(int i=1;i<n;i++){
-        //     if(it==nums[i]) cnt++;
-        //     else cnt--;
-        //     if(cnt==-1){
-        //         cnt=1;
-        //         it=nums[i];
-        //     }
-        // }
-        // return it; //--> O(n)
+        int cnt=1,it=nums[0];
+        for(int i=1;i<n;i++){
+            if(it==nums[i]) cnt++;
+            else cnt--;
+            if(cnt==-1){
+                cnt=1;
+                it=nums[i];
+            }
+        }
+        return it; //--> O(n)
     }
 };
