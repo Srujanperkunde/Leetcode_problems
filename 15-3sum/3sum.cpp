@@ -13,6 +13,8 @@ public:
                     s.insert({nums[i],nums[l],nums[r]});
                     l++;
                     r--;
+                    while (l<r && nums[l]==nums[l-1]) l=l+1; //skip duplicate l
+                    while (l<r && nums[r]==nums[r+1]) r=r-1; //skip duplicate r
                 }
                 else if(sum>0){
                     r--;
